@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjjospqiok4wo"]
+
+[ext_resource type="Texture2D" uid="uid://dnvlaq5ys2eso" path="res://Asset/Cabin/Interior/painting2/smoke-concept-design-free-png.png" id="1_2v3s8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4n3sc"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_2v3s8")
+emission_enabled = true
+emission = Color(0.823529, 0.52549, 0.0784314, 1)
+emission_energy_multiplier = 5.0
+billboard_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_2v3s8"]
+offsets = PackedFloat32Array(0, 0.513514, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5dosx"]
+gradient = SubResource("Gradient_2v3s8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2v3s8"]
+emission_shape_scale = Vector3(0.2, 0.2, 0.2)
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 2, 0)
+color_ramp = SubResource("GradientTexture1D_5dosx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5dosx"]
+
+[node name="FireParticle" type="Node3D"]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+material_override = SubResource("StandardMaterial3D_4n3sc")
+lifetime = 0.8
+process_material = SubResource("ParticleProcessMaterial_2v3s8")
+draw_pass_1 = SubResource("QuadMesh_5dosx")

@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://34pvlt4s2r0v"]
+
+[ext_resource type="PackedScene" uid="uid://duws8bpv52cc4" path="res://Asset/Cabin/Window/wooden_double_hung_window.glb" id="1_12crf"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_12crf")]
+transform = Transform3D(-1.31134e-08, 0, 0.3, 0, 0.3, 0, -0.3, 0, -1.31134e-08, -5.88834, 2.00179, -21.9699)

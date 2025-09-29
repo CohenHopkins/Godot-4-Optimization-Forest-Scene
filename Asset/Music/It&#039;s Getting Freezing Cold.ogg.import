@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dfwl2pat7btri"
+path="res://.godot/imported/It&#039;s Getting Freezing Cold.ogg-3a5e095c277521258ac8e89b95910822.oggvorbisstr"
+
+[deps]
+
+source_file="res://Asset/Music/It&#039;s Getting Freezing Cold.ogg"
+dest_files=["res://.godot/imported/It&#039;s Getting Freezing Cold.ogg-3a5e095c277521258ac8e89b95910822.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

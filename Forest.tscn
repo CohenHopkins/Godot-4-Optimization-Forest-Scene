@@ -2407,6 +2407,10 @@ environment = SubResource("Environment_42iaq")
 transform = Transform3D(-0.99841, -0.0488108, 0.0281809, 2.40915e-08, 0.5, 0.866025, -0.0563618, 0.864649, -0.499205, 11.9622, 29.0575, -49.8813)
 light_energy = 0.2
 shadow_enabled = true
+shadow_normal_bias = 1.2
+shadow_blur = 1.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 30.0
 
 [node name="AudioManager" type="Node" parent="."]
 script = ExtResource("2_j27tu")

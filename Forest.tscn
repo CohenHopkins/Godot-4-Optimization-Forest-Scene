@@ -71,6 +71,82 @@
 [ext_resource type="Script" uid="uid://b60kw6w4g6gx3" path="res://music_area.gd" id="68_7p6pg"]
 
 [sub_resource type="GDScript" id="GDScript_7p6pg"]
+script/source = "# PerformanceMonitor.gd - Updated for Assignment 3 Assessment
+extends Node
+
+# For manual counting of particles and lights
+var particle_systems = []
+var light_emitters = []
+
+func _ready():
+	# Find all particle systems and lights in the scene
+	find_particles_and_lights(get_tree().root)
+	print(\"Found \", particle_systems.size(), \" particle systems\")
+	print(\"Found \", light_emitters.size(), \" light emitters\")
+
+func _process(delta):
+	if Engine.get_frames_drawn() % 60 == 0:  # Update once per second
+		# Get available performance metrics
+		var metrics = {
+			\"FPS\": Engine.get_frames_per_second(),
+			\"CPU Time (ms)\": Performance.get_monitor(Performance.TIME_PROCESS) * 1000,
+			\"Object Count\": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+			\"Draw Calls\": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			\"Video Memory (MB)\": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / (1024 * 1024),
+			\"Texture Memory (MB)\": Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / (1024 * 1024),
+			\"Static Memory (MB)\": Performance.get_monitor(Performance.MEMORY_STATIC) / (1024 * 1024),
+		}
+	
+		
+		# Count visible particles and lights
+		metrics[\"Visible Particle Systems\"] = count_visible_particles()
+		metrics[\"Visible Light Emitters\"] = count_visible_lights()
+		
+		# Print formatted metrics
+		print(\"=== PERFORMANCE ASSESSMENT METRICS ===\")
+		for key in metrics:
+			print(key, \": \", metrics[key])
+		print(\"======================================\")
+		
+		# Additional info for your assessment document
+		print(\"ADDITIONAL INFO FOR ASSESSMENT:\")
+		print(\"- Viewpoint: Take screenshot with Print Screen\")
+		print(\"- FPS: \", metrics[\"FPS\"])
+		print(\"- CPU Time: \", metrics[\"CPU Time (ms)\"], \" ms\")
+		print(\"- GPU Time: Not available in Godot 4 (use external tools like GPU-Z)\")
+		print(\"- Objects: \", metrics[\"Object Count\"])
+		print(\"- Draw Calls: \", metrics[\"Draw Calls\"])
+		print(\"- Visible Particle Systems: \", metrics[\"Visible Particle Systems\"])
+		print(\"- Visible Light Emitters: \", metrics[\"Visible Light Emitters\"])
+		if metrics.has(\"Physics Active Objects\"):
+			print(\"- Physics Active Objects: \", metrics[\"Physics Active Objects\"])
+		if metrics.has(\"Physics Collision Pairs\"):
+			print(\"- Physics Collision Pairs: \", metrics[\"Physics Collision Pairs\"])
+
+func find_particles_and_lights(node):
+	# Recursively find all particles and lights
+	if node is GPUParticles3D or node is GPUParticles2D:
+		particle_systems.append(node)
+	elif node is Light3D:
+		light_emitters.append(node)
+	
+	for child in node.get_children():
+		find_particles_and_lights(child)
+
+func count_visible_particles():
+	var count = 0
+	for particles in particle_systems:
+		if particles.visible and particles.is_inside_tree():
+			count += 1
+	return count
+
+func count_visible_lights():
+	var count = 0
+	for light in light_emitters:
+		if light.visible and light.is_inside_tree():
+			count += 1
+	return count
+"
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iqxea"]
 panorama = ExtResource("1_j4pel")
@@ -113,7 +189,7 @@ size = Vector2(101, 101)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uyver"]
 points = PackedVector3Array(-50.5, 0, -50.5, -50.5, 0, 50.5, 50.5, 0, -50.5, 50.5, 0, 50.5)
 
-[sub_resource type="Resource" id="Resource_euj2p"]
+[sub_resource type="Resource" id="Resource_2vh4v"]
 script = ExtResource("9_coahr")
 amount = 2000
 enabled = true
@@ -122,7 +198,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_ohnwt"]
+[sub_resource type="Resource" id="Resource_hpon2"]
 script = ExtResource("10_jdoa3")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(5, 360, 5)
@@ -133,7 +209,7 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_u4ryg"]
+[sub_resource type="Resource" id="Resource_72mnj"]
 script = ExtResource("11_jopp0")
 iterations = 3
 offset_step = 0.2
@@ -145,7 +221,7 @@ custom_seed = 0
 restrict_height = true
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_dd1sk"]
+[sub_resource type="Resource" id="Resource_eu02r"]
 script = ExtResource("12_uyver")
 ray_direction = Vector3(0, -1, 0)
 ray_length = 5.0
@@ -161,9 +237,9 @@ custom_seed = 0
 restrict_height = false
 reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_7y1lk"]
+[sub_resource type="Resource" id="Resource_cghdb"]
 script = ExtResource("7_x7ll5")
-stack = Array[ExtResource("8_l2f8a")]([SubResource("Resource_euj2p"), SubResource("Resource_ohnwt"), SubResource("Resource_u4ryg"), SubResource("Resource_dd1sk")])
+stack = Array[ExtResource("8_l2f8a")]([SubResource("Resource_2vh4v"), SubResource("Resource_hpon2"), SubResource("Resource_72mnj"), SubResource("Resource_eu02r")])
 
 [sub_resource type="Resource" id="Resource_jopp0"]
 script = ExtResource("15_jdoa3")
@@ -2361,7 +2437,7 @@ shape = SubResource("ConvexPolygonShape3D_uyver")
 [node name="ProtonScatter" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.353143, 0)
 script = ExtResource("6_2cmia")
-modifier_stack = SubResource("Resource_7y1lk")
+modifier_stack = SubResource("Resource_cghdb")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://fjqs2mmsu2r"

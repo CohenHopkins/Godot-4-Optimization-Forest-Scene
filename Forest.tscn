@@ -191,7 +191,7 @@ points = PackedVector3Array(-50.5, 0, -50.5, -50.5, 0, 50.5, 50.5, 0, -50.5, 50.
 
 [sub_resource type="Resource" id="Resource_2vh4v"]
 script = ExtResource("9_coahr")
-amount = 2000
+amount = 1000
 enabled = true
 override_global_seed = false
 custom_seed = 0
